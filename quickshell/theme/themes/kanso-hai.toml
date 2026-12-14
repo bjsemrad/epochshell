@@ -1,0 +1,36 @@
+# EpochShell theme: kanso-hai
+#
+# Kanso's neutral graphite variant, from the kanso.nvim fork (bjsemrad/kanso.nvim), on
+# matte-black's ground (#121212) in place of hai's own #1a1b1e, as kanso-zen and kanso-ink do.
+# Every hue and the accent are ink's; what sets hai apart is its neutral graphite ladder above the
+# ground, where ink's leans blue.
+#
+# The accent is the palette's `blue` (#7fb4ca), as in kanso-zen and kanso-ink: 8.28 against this
+# ground.
+#
+# `surfaceContainer` is haiBg3 (1.60) rather than haiBg2 (1.27): haiBg3 is what kanso itself draws
+# a selected item with (its visual selection and popup-menu selection), and it is the hover ground
+# kanso-ink uses its inkBg3 for. The two above it step up the same ramp: haiBg4, then gray5.
+#
+# Text is kanso's fg unchanged at 11.2. `outline` is gray3 (6.08), as in kanso-zen and kanso-ink.
+
+background = "#121212"
+surface = "#212226"
+surfaceVariant = "#46484e"
+surfaceContainer = "#36383d"
+surfaceContainerHigh = "#46484e"
+surfaceContainerHighest = "#5c6066"
+surfaceText = "#c5c9c7"
+outline = "#909398"
+
+accent = "#7fb4ca"
+
+purple = "#a292a3"
+green = "#8a9a7b"
+orange = "#b6927b"
+blue = "#7fb4ca"
+yellow = "#c4b28a"
+cyan = "#8ea4a2"
+red = "#c4746e"
+bg_blue = "#8ea4a2"
+bg_yellow = "#c4b28a"
