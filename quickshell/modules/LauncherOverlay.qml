@@ -486,7 +486,7 @@ PanelWindow {
         if (row.provider === "windows") {
             const window = S.CompositorService.windows.find(w => String(w.id) === String(row.identifier));
             if (!window) return "";
-            return "ws " + window.workspace + (S.CompositorService.isNiri && !window.floating ? " · col " + (Number(window.x) || 0) : "");
+            return "ws " + window.workspace + (S.CompositorService.hasColumns && !window.floating ? " · col " + (Number(window.x) || 0) : "");
         }
         if (root.mode !== row.provider && root.mode !== "providers") return S.LauncherService.prettyName(row.provider).toLowerCase();
         return "";

@@ -78,11 +78,15 @@ Scope {
             sway_() {
                 if [ "$on" = 1 ]; then swaymsg 'output * power on'; else swaymsg 'output * power off'; fi
             }
+            umbriel_() {
+                if [ "$on" = 1 ]; then umbriel msg dpms-on; else umbriel msg dpms-off; fi
+            }
             case "$backend" in
               niri) niri_ ;;
               hypr) hypr_ ;;
               sway) sway_ ;;
-              *) niri_ 2>/dev/null || hypr_ || sway_ ;;
+              umbriel) umbriel_ ;;
+              *) niri_ 2>/dev/null || umbriel_ 2>/dev/null || hypr_ || sway_ ;;
             esac`, "screens", root.compositor, on ? "1" : "0"];
         screensProcess.running = true;
     }

@@ -169,7 +169,7 @@ Rectangle {
                     readonly property int iconSize: T.Config.barSmallIconSize
                     readonly property bool mono: T.Config.workspaceIconsMono
 
-                    readonly property bool mapped: workspaceFrame.minimapStyle && S.CompositorService.isNiri && workspaceWrapper.active
+                    readonly property bool mapped: workspaceFrame.minimapStyle && S.CompositorService.hasColumns && workspaceWrapper.active
                     readonly property var columns: mapped ? S.CompositorService.columnsForWorkspace(workspaceWrapper.wsName) : []
                     readonly property int cellIcon: T.Config.barIconSize - 2
                     readonly property int stackIcon: T.Config.barIconSize - 6

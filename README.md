@@ -1,7 +1,7 @@
 <h1 align="center">Epoch Shell</h1>
 
 <p align="center">
-  A quiet, keyboard-first desktop shell for <b>niri</b> and <b>Hyprland</b>, built with
+  A quiet, keyboard-first desktop shell for <b>niri</b>, <b>Hyprland</b> and <b>Umbriel</b>, built with
   <a href="https://quickshell.org/">Quickshell</a>.
 </p>
 
@@ -50,7 +50,7 @@ All set live from the Appearance card. From the top:
 
 <p align="center"><img src="docs/screenshots/bars.png" alt="Bar layouts" width="100%"></p>
 
-Workspaces come as a **minimap** of each workspace's columns (niri) or windows (Hyprland), as
+Workspaces come as a **minimap** of each workspace's columns (niri, Umbriel) or windows (Hyprland), as
 pills, plain numbers, or a ledge of app icons. Status is either one icon per service or a single
 capsule that opens the dashboard.
 
@@ -150,7 +150,7 @@ for the keys you can pin in Nix.
 
 ## Compositor setup
 
-The shell works on niri and Hyprland with no compositor config at all. These rules make blur and
+The shell works on niri, Hyprland and Umbriel with no compositor config at all. These rules make blur and
 the wallpaper behave.
 
 ### niri
@@ -239,6 +239,20 @@ above that value, or the cards stop blurring too.
 
 For the lock screen to survive a shell crash, Hyprland also needs
 `misc:allow_session_lock_restore = true`; see [Lock screen](#lock-screen).
+
+### Umbriel
+
+EpochOxide talks to Umbriel through its CLI (`umbriel windows --json`, `umbriel msg ...`,
+`umbriel subscribe`), finding the socket from `UMBRIEL_SOCKET`, then `WAYLAND_DISPLAY`, then the
+newest `umbriel-*.sock` in the runtime directory, so the user services need nothing exported.
+Scrolling workspaces get the same column minimap as niri, and idle blanks the screens with
+`umbriel msg dpms-off`. Bind the launcher and lock in `config.toml`:
+
+```toml
+[keybinds]
+"Mod+Space" = "spawn epochctl launcher open"
+"Super+Alt+L" = "spawn epochctl lock"
+```
 
 ## Layout
 

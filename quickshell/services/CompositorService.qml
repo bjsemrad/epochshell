@@ -19,6 +19,9 @@ Singleton {
     readonly property bool isHyprland: backend === "hypr"
     readonly property bool isNiri: backend === "niri"
     readonly property bool isMango: backend === "mango"
+    readonly property bool isUmbriel: backend === "umbriel"
+    // Window x/y are column and row in a scrolling strip (niri, Umbriel), not screen pixels.
+    readonly property bool hasColumns: isNiri || isUmbriel
     readonly property string activeWindowClass: activeWindow ? String(activeWindow.app_id || "") : ""
     readonly property bool connected: subscription.item !== null && subscription.item.connected
     property string backendError: ""
