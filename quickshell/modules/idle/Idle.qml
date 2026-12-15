@@ -161,24 +161,28 @@ Scope {
         command: ["systemctl", "suspend"]
     }
 
+    // Queued, not a single slot: stages with the same timeout (lock and idle hint at 1800s) fire
+    // together, and a second caller used to replace the first while the check was running.
     function unlessInhibited(then) {
-        inhibitCheck.then = then;
+        inhibitCheck.waiting.push(then);
         inhibitCheck.running = true;
     }
 
     Process {
         id: inhibitCheck
-        property var then: null
+        property var waiting: []
         command: ["busctl", "--system", "get-property", "org.freedesktop.login1", "/org/freedesktop/login1",
             "org.freedesktop.login1.Manager", "BlockInhibited"]
         stdout: StdioCollector {
             onStreamFinished: {
                 const blocked = this.text.split(/[":\s]+/).indexOf("idle") >= 0;
-                const then = inhibitCheck.then;
-                inhibitCheck.then = null;
-                if (then) then(blocked);
+                const waiting = inhibitCheck.waiting;
+                inhibitCheck.waiting = [];
+                for (const then of waiting) then(blocked);
             }
         }
+        // A caller that arrived after the answer was read waits for a fresh one.
+        onExited: if (inhibitCheck.waiting.length > 0) inhibitCheck.running = true
     }
 
     // Not an inline component: those cannot see this file's ids.
