@@ -689,6 +689,7 @@ programs.epochshell.idle = {
   lockAfter = 300;          # seconds; 0 turns a stage off
   screenOffAfter = 400;
   suspendAfter = 600;
+  idleHintAfter = 0;        # set logind's IdleHint instead, see below
   lockBeforeSleep = true;   # default
   afterSleepCommand = "";   # e.g. "openrgb -p Blue"
 };
@@ -700,7 +701,7 @@ rebuild applies without a restart. Without that file none of this runs. Without 
 the same JSON by hand:
 
 ```json
-{ "lockAfter": 300, "screenOffAfter": 400, "suspendAfter": 600, "lockBeforeSleep": true, "afterSleepCommand": "" }
+{ "lockAfter": 300, "screenOffAfter": 400, "suspendAfter": 600, "idleHintAfter": 0, "lockBeforeSleep": true, "afterSleepCommand": "" }
 ```
 
 Details worth knowing:
@@ -710,6 +711,11 @@ Details worth knowing:
   and a stage held back fires once the inhibitor lifts, if the session is still idle.
 - **Screens off** goes through the compositor EpochOxide reports (niri, Hyprland or sway), and comes
   back on with activity.
+- **Sleep decided elsewhere.** To let something outside the shell decide when to sleep (autosuspend,
+  logind's `IdleAction`), set `suspendAfter = 0` and `idleHintAfter` to a timeout: the shell sets the
+  session's logind `IdleHint` to yes after that long idle, and back to no on activity. It is held back
+  by inhibitors like the other stages, so Stay Awake keeps the hint at no. Lock, screens off, lock
+  before sleep and `afterSleepCommand` work the same whoever suspends.
 - **Before sleep**, a logind delay inhibitor (`epochshell`, in `systemd-inhibit --list`) makes the
   sleep wait for the lock, up to three seconds, so the machine never wakes showing the desktop.
 - **`loginctl unlock-session` does nothing**, on purpose: only a password or fingerprint unlocks.

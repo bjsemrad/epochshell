@@ -19,6 +19,7 @@ Scope {
     property int lockAfter: 0
     property int screenOffAfter: 0
     property int suspendAfter: 0
+    property int idleHintAfter: 0
     property bool lockBeforeSleep: false
     property string afterSleepCommand: ""
 
@@ -36,11 +37,12 @@ Scope {
         root.lockAfter = Math.max(0, Number(data.lockAfter) || 0);
         root.screenOffAfter = Math.max(0, Number(data.screenOffAfter) || 0);
         root.suspendAfter = Math.max(0, Number(data.suspendAfter) || 0);
+        root.idleHintAfter = Math.max(0, Number(data.idleHintAfter) || 0);
         root.lockBeforeSleep = data.lockBeforeSleep === true;
         root.afterSleepCommand = String(data.afterSleepCommand || "");
         root.configured = true;
         console.log("idle: lock " + root.lockAfter + "s, screen off " + root.screenOffAfter + "s, suspend "
-            + root.suspendAfter + "s, lock before sleep " + root.lockBeforeSleep);
+            + root.suspendAfter + "s, idle hint " + root.idleHintAfter + "s, lock before sleep " + root.lockBeforeSleep);
     }
 
     FileView {
@@ -209,11 +211,56 @@ Scope {
             S.Lock.lock();
             root.screens(false);
             root.suspend();
+        } else if (stage === hintStage) {
+            root.idleHint(true);
         }
     }
 
     function stageActive(stage) {
         if (stage === screenStage || stage === suspendStage) root.screens(true);
+        else if (stage === hintStage) root.idleHint(false);
+    }
+
+    // logind's IdleHint, for whatever decides on sleep outside the shell (autosuspend's
+    // LogindSessionsIdle, logind's IdleAction). Gated like the other stages, so Stay Awake and other
+    // idle inhibitors keep it at "no".
+    property bool idleHintSet: false
+
+    function idleHint(idle) {
+        if (idle === root.idleHintSet) return;
+        root.sendIdleHint(idle);
+    }
+
+    function sendIdleHint(idle) {
+        console.log("idle: logind idle hint " + (idle ? "yes" : "no"));
+        root.idleHintSet = idle;
+        if (idleHintProcess.running) {
+            idleHintProcess.pending = idle ? 1 : 0;
+            return;
+        }
+        // "auto" is the caller's session, or the user's display session for a shell run as a user
+        // service.
+        idleHintProcess.command = ["busctl", "--system", "call", "org.freedesktop.login1",
+            root.sessionPath || "/org/freedesktop/login1/session/auto",
+            "org.freedesktop.login1.Session", "SetIdleHint", "b", idle ? "true" : "false"];
+        idleHintProcess.running = true;
+    }
+
+    // A hint left at "yes" (stage turned off, file removed) would read as idle forever.
+    onIdleHintAfterChanged: if (root.idleHintAfter === 0) root.idleHint(false)
+    onConfiguredChanged: if (!root.configured) root.idleHint(false)
+
+    Process {
+        id: idleHintProcess
+        property int pending: -1
+        stderr: StdioCollector {
+            onStreamFinished: if (this.text.trim().length > 0) console.log("idle: idle hint:", this.text.trim())
+        }
+        onExited: {
+            const next = idleHintProcess.pending;
+            idleHintProcess.pending = -1;
+            if (next >= 0) root.sendIdleHint(next === 1);
+        }
     }
 
     IdleMonitor {
@@ -243,12 +290,21 @@ Scope {
         onIsIdleChanged: root.changed(suspendStage)
     }
 
+    IdleMonitor {
+        id: hintStage
+        property bool held: false
+        respectInhibitors: true
+        enabled: root.configured && root.idleHintAfter > 0
+        timeout: Math.max(1, root.idleHintAfter)
+        onIsIdleChanged: root.changed(hintStage)
+    }
+
     Timer {
         interval: root.inhibitedRetryMs
         repeat: true
-        running: lockStage.held || screenStage.held || suspendStage.held
+        running: lockStage.held || screenStage.held || suspendStage.held || hintStage.held
         onTriggered: {
-            for (const stage of [lockStage, screenStage, suspendStage]) {
+            for (const stage of [lockStage, screenStage, suspendStage, hintStage]) {
                 if (stage.held && stage.isIdle) root.fire(stage);
             }
         }
@@ -263,6 +319,8 @@ Scope {
             onStreamFinished: {
                 const match = this.text.match(/"(\/org\/freedesktop\/login1\/session\/[^"]+)"/);
                 root.sessionPath = match ? match[1] : "";
+                // A shell that stopped while idle may have left the hint at "yes".
+                if (root.idleHintAfter > 0 && !hintStage.isIdle) root.sendIdleHint(false);
             }
         }
     }

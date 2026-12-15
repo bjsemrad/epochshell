@@ -419,6 +419,19 @@
                     description = "Seconds idle before the machine suspends. 0 never suspends on idle.";
                   };
 
+                  idleHintAfter = lib.mkOption {
+                    type = lib.types.ints.unsigned;
+                    default = 0;
+                    example = 1800;
+                    description = ''
+                      Seconds idle before the shell sets logind's IdleHint on the session, and clears
+                      it again on activity. For a sleep decided outside the shell, such as
+                      autosuspend's LogindSessionsIdle check or logind's IdleAction; pair it with
+                      suspendAfter = 0. Idle inhibitors (Stay Awake included) hold it back. 0 never
+                      sets it.
+                    '';
+                  };
+
                   lockBeforeSleep = lib.mkOption {
                     type = lib.types.bool;
                     default = true;
@@ -598,6 +611,7 @@
                   lockAfter
                   screenOffAfter
                   suspendAfter
+                  idleHintAfter
                   lockBeforeSleep
                   afterSleepCommand
                   ;
