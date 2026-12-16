@@ -85,7 +85,7 @@ Singleton {
     /* Misc */
     property string fontFamily: "JetBrainsMono Nerd Font Propo"
 
-    readonly property string defaultBarStyle: Quickshell.env("EPOCHSHELL_BAR_STYLE") || "centered"
+    readonly property string defaultBarStyle: Quickshell.env("EPOCHSHELL_BAR_STYLE") || "full"
     property string barStyle: defaultBarStyle
 
     property int barFloatingGap: 4
@@ -120,7 +120,7 @@ Singleton {
 
     property string workspaceStyle: "minimap"
 
-    property int workspaceIconLimit: 2
+    property int workspaceIconLimit: 4
 
     property bool workspaceShowTitle: false
 
@@ -463,7 +463,7 @@ Singleton {
         workspaceStyle = "minimap";
         barLedge = true;
         barSpan = "full";
-        workspaceIconLimit = 2;
+        workspaceIconLimit = 4;
         workspaceShowTitle = false;
         workspaceIconColor = "color";
         workspaceMinimapMaxWidth = 160;

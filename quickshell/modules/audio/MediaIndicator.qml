@@ -15,12 +15,13 @@ Rectangle {
     readonly property bool active: S.AudioService.hasMedia
     readonly property bool hovered: mouseArea.containsMouse
     readonly property bool buttonOnly: T.Config.barCentered
+    readonly property bool roomy: T.Config.barStyle === "full"
 
     visible: active
     color: popup && popup.open ? T.Config.onBar(T.Config.surfaceContainer) : mouseArea.containsMouse ? T.Config.onBar(T.Config.surfaceContainer) : "transparent"
     radius: T.Config.popupRadius
     antialiasing: true
-    implicitWidth: buttonOnly ? implicitHeight : Math.min(content.implicitWidth + T.Config.barModuleHorizontalPadding, Ui.mediaButtonMaxWidth)
+    implicitWidth: buttonOnly ? implicitHeight : Math.min(content.implicitWidth + T.Config.barModuleHorizontalPadding, (root.roomy ? Ui.mediaButtonMaxWidthFull : Ui.mediaButtonMaxWidth))
     implicitHeight: content.implicitHeight + T.Config.barModuleVerticalPadding
 
     MouseArea {
@@ -83,7 +84,7 @@ Rectangle {
 
         Item {
             id: titleClip
-            Layout.preferredWidth: Math.min(titleText.implicitWidth, Ui.mediaTitleMax)
+            Layout.preferredWidth: Math.min(titleText.implicitWidth, root.roomy ? Ui.mediaTitleMaxFull : Ui.mediaTitleMax)
             Layout.preferredHeight: titleText.implicitHeight
             Layout.alignment: Qt.AlignVCenter
             clip: true

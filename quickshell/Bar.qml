@@ -80,9 +80,10 @@ Scope {
                 && !(S.PopupManager.launcher && S.PopupManager.launcher._visible)
             Component.onCompleted: S.OsdService.registerBar(modelData.name, barWindow)
             Component.onDestruction: S.OsdService.unregisterBar(modelData.name, barWindow)
-            readonly property bool launcherHere: T.Config.barIsLedge && S.PopupManager.launcher !== null
-                && S.PopupManager.launcher.ledgeMode === true && S.PopupManager.launcher._visible
+            readonly property bool launcherAttachedHere: S.PopupManager.launcher !== null
+                && S.PopupManager.launcher.attached === true && S.PopupManager.launcher._visible
                 && S.PopupManager.launcher.screenName === modelData.name
+            readonly property bool launcherHere: T.Config.barIsLedge && launcherAttachedHere
             readonly property bool osdHere: S.OsdService.visible && S.OsdService.inBar && S.OsdService.screenName === modelData.name
             readonly property real osdWidth: {
                 if (barWindow.centered) return Ui.osdWidth;
@@ -149,7 +150,7 @@ Scope {
 
             Rectangle {
                 visible: !barWindow.pillMode && T.Config.panelOutline === "bar" && opacity > 0
-                opacity: barWindow.hangPanels.openness
+                opacity: Math.max(barWindow.hangPanels.openness, barWindow.launcherAttachedHere ? S.PopupManager.launcher.reveal : 0)
                 x: barArea.x + barArea.radius
                 y: T.Config.barBottom - 1
                 width: barArea.width - barArea.radius * 2

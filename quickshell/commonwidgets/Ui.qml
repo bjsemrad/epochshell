@@ -235,7 +235,10 @@ Singleton {
     readonly property int cellMaxWidth: 56
     readonly property int fullColumnWidth: 64
     readonly property int mediaTitleMax: 160
+    // A full bar has the whole left side to give the title.
+    readonly property int mediaTitleMaxFull: 340
     readonly property int mediaButtonMaxWidth: 220
+    readonly property int mediaButtonMaxWidthFull: 400
     readonly property int stackCountSize: Math.max(8, T.Config.fontSizeSubtext - 2)
     readonly property real windowUnfocusedAlpha: 0.35
     readonly property real workspaceEmptyAlpha: 0.6
@@ -243,6 +246,12 @@ Singleton {
     readonly property real iconQuietAlpha: 0.6
     readonly property real cellDimAlpha: 0.85
     readonly property real columnBarAlpha: 0.20
+    readonly property real columnBarHoverAlpha: 0.40
+    readonly property int awayDot: 4
+    readonly property int tipTitleMax: 320
+    // Scrolling: one step per wheel notch; steps closer together than this build on each other.
+    readonly property int wheelNotch: 120
+    readonly property int scrollSettleMs: 400
     readonly property real titleAlpha: 0.45
 
     // --- Lock screen -----------------------------------------------------------------------------

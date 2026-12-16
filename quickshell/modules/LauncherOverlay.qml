@@ -25,7 +25,7 @@ PanelWindow {
     // Attached, it tucks one pixel under the bar, as the panels do (anchorRectY -1): at a fractional
     // scale the bar's last row and this surface's first are each partly covered, and a compositor
     // that does not snap them to whole pixels (Hyprland) lets the background through between.
-    margins.top: root.ledgeMode ? -1 : 0
+    margins.top: root.attached ? -1 : 0
     focusable: true
     readonly property string screenName: {
         const focused = S.CompositorService.monitors.find(m => m.focused === true);
@@ -36,7 +36,14 @@ PanelWindow {
     WlrLayershell.namespace: "epochshell-launcher"
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.keyboardFocus: _visible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-    readonly property bool ledgeMode: T.Config.barIsLedge && T.Config.launcherStyle !== "floating"
+    // Attached, the launcher drops out of the bar: out of the ledge on a centered bar, or out of
+    // the bar's middle on a full one. A bar too transparent to join floats it instead, as it does
+    // the panels.
+    readonly property bool onFullBar: T.Config.barStyle === "full" && T.Config.barOpacity >= 0.5
+    readonly property bool attached: T.Config.launcherStyle !== "floating" && (T.Config.barIsLedge || onFullBar)
+    // Hung from a straight bar edge (a full bar, or a centered one spanning the screen) rather than
+    // from the ledge's own outline.
+    readonly property bool fromBarEdge: onFullBar || T.Config.barSpanFull
 
     property int currentIndex: -1
     // Hover only takes the selection after a real pointer move: rows appearing under a resting
@@ -145,9 +152,9 @@ PanelWindow {
         previewImage = "";
         previewProvider = "";
         previewSubtext = "";
-        reveal = ledgeMode ? 0 : 1;
+        reveal = attached ? 0 : 1;
         _visible = true;
-        if (ledgeMode) revealAnimation.restart();
+        if (attached) revealAnimation.restart();
         S.LauncherService.refreshProviders();
         S.LauncherService.setQuery("");
         inputField.forceActiveFocus();
@@ -486,7 +493,7 @@ PanelWindow {
         if (row.provider === "windows") {
             const window = S.CompositorService.windows.find(w => String(w.id) === String(row.identifier));
             if (!window) return "";
-            return "ws " + window.workspace + (S.CompositorService.hasColumns && !window.floating ? " · col " + (Number(window.x) || 0) : "");
+            return "ws " + window.workspace + ((S.CompositorService.isNiri || S.CompositorService.isUmbriel) && !window.floating ? " · col " + (Number(window.x) || 0) : "");
         }
         if (root.mode !== row.provider && root.mode !== "providers") return S.LauncherService.prettyName(row.provider).toLowerCase();
         return "";
@@ -499,7 +506,7 @@ PanelWindow {
 
     Rectangle {
         anchors.fill: parent
-        visible: !root.ledgeMode
+        visible: !root.attached
         color: Qt.rgba(0, 0, 0, Ui.backdropAlpha)
     }
 
@@ -514,36 +521,36 @@ PanelWindow {
             x: panel.x
             y: panel.y
             width: panel.width
-            height: root.ledgeMode ? Math.min(panel.height, T.Config.popupRadius) : 0
+            height: root.attached ? Math.min(panel.height, T.Config.popupRadius) : 0
         }
     }
 
     AttachedSurface {
-        id: ledgeShape
-        visible: root.ledgeMode
+        id: attachedShape
+        visible: root.attached
         x: panel.x - flare
         y: 0
         width: panel.width + flare * 2
         height: panel.height
-        flare: T.Config.barSpanFull ? T.Config.popupRadius : 0
+        flare: root.fromBarEdge ? T.Config.popupRadius : 0
         radius: T.Config.popupRadius
         fillColor: T.Config.barBackground
-        // On a full-span bar there is no ledge to carry the outline, so it follows the panels'.
-        outlineOpacity: !T.Config.barSpanFull ? 1 : ["panel", "bar", "fade"].indexOf(T.Config.panelOutline) !== -1 ? root.reveal : 0
-        outlineFade: T.Config.barSpanFull && T.Config.panelOutline === "fade" ? flare : 0
+        // From a straight bar edge there is no ledge to carry the outline, so it follows the panels'.
+        outlineOpacity: !root.fromBarEdge ? 1 : ["panel", "bar", "fade"].indexOf(T.Config.panelOutline) !== -1 ? root.reveal : 0
+        outlineFade: root.fromBarEdge && T.Config.panelOutline === "fade" ? flare : 0
     }
 
     Rectangle {
         id: panel
         width: root.panelWidth
-        height: Math.round(Math.min(content.implicitHeight, root.maxHeight) * (root.ledgeMode ? root.reveal : 1))
-        opacity: root.ledgeMode ? Math.min(1, root.reveal * Ui.revealFadeRate) : 1
+        height: Math.round(Math.min(content.implicitHeight, root.maxHeight) * (root.attached ? root.reveal : 1))
+        opacity: root.attached ? Math.min(1, root.reveal * Ui.revealFadeRate) : 1
         x: Math.round((root.width - width) / 2)
-        y: root.ledgeMode ? 0 : Math.round(root.height * Ui.launcherTop)
-        radius: root.ledgeMode ? 0 : T.Config.popupRadius
+        y: root.attached ? 0 : Math.round(root.height * Ui.launcherTop)
+        radius: root.attached ? 0 : T.Config.popupRadius
         antialiasing: true
-        color: root.ledgeMode ? "transparent" : T.Config.popupBackground
-        border.width: root.ledgeMode ? 0 : 1
+        color: root.attached ? "transparent" : T.Config.popupBackground
+        border.width: root.attached ? 0 : 1
         border.color: T.Config.outline
         clip: true
 

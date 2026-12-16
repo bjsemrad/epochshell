@@ -20,8 +20,10 @@ Singleton {
     readonly property bool isNiri: backend === "niri"
     readonly property bool isMango: backend === "mango"
     readonly property bool isUmbriel: backend === "umbriel"
-    // Window x/y are column and row in a scrolling strip (niri, Umbriel), not screen pixels.
-    readonly property bool hasColumns: isNiri || isUmbriel
+    // Windows can be grouped into left-to-right columns by x: a column and row index in a
+    // scrolling strip (niri, Umbriel), screen pixels on Hyprland, where windows sharing an x
+    // share a column in the scrolling layout and a split in dwindle or master.
+    readonly property bool hasColumns: isNiri || isUmbriel || isHyprland
     readonly property string activeWindowClass: activeWindow ? String(activeWindow.app_id || "") : ""
     readonly property bool connected: subscription.item !== null && subscription.item.connected
     property string backendError: ""
