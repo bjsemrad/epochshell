@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/desktop.jpg" alt="Epoch Shell: the centered bar with the dashboard open" width="100%">
+  <img src="docs/screenshots/desktop.jpg" alt="Epoch Shell: the full bar with the launcher dropped from its middle" width="100%">
 </p>
 
 ## About
@@ -41,13 +41,15 @@ the theme.
 
 All set live from the Appearance card. From the top:
 
-1. **Centered, full span** (used in these screenshots). The bar runs edge to edge
-   with everything grouped in the middle, and panels and the launcher drop out of the centre.
-2. **Centered ledge.** Only the middle is drawn, hanging from the top edge and widening to hold
+1. **Full** (the default, used in these screenshots). The classic bar with its items spread to
+   the edges: the launcher and media on the left, the workspace minimap in the middle, one icon
+   per status item on the right. The launcher drops out of the middle of the bar.
+2. **Centered, full span.** The bar runs edge to edge with everything grouped in the middle, and
+   panels and the launcher drop out of the centre.
+3. **Centered ledge.** Only the middle is drawn, hanging from the top edge and widening to hold
    whatever opens out of it.
-3. **Centered pill.** The same group as a small floating pill.
-4. **Floating**, here with pill workspaces and one icon per status item.
-5. **Full** (the default), the classic bar with its items spread to the edges.
+4. **Centered pill.** The same group as a small floating pill.
+5. **Floating**, here with pill workspaces.
 
 <p align="center"><img src="docs/screenshots/bars.png" alt="Bar layouts" width="100%"></p>
 
@@ -57,7 +59,8 @@ single capsule that opens the dashboard.
 
 ### Dashboard
 
-Quick settings in one column: Wi-Fi, Bluetooth, Tailscale, sound and mic, night mode, stay awake,
+With the status style set to **dashboard**, the status icons fold into one capsule that opens
+quick settings in one column: Wi-Fi, Bluetooth, Tailscale, sound and mic, night mode, stay awake,
 battery and power profile, capture and recording, and the appearance controls. Every row with a
 chevron opens a page in place.
 
