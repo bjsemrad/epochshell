@@ -589,7 +589,9 @@ Rectangle {
                                 Row {
                                     id: glyphRow
                                     x: Math.round((cell.width - width) / 2)
-                                    y: Math.round(minimap.centre - height / 2)
+                                    // Floored: an odd-sized icon centred on an even bar lands on a
+                                    // half pixel, and rounding it sends every icon a pixel low.
+                                    y: Math.floor(minimap.centre - height / 2)
                                     spacing: 1
 
                                     Item {

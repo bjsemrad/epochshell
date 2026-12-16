@@ -292,6 +292,12 @@ Singleton {
     // it.
     property bool keyboardActive: false
 
+    // A size that centres on whole pixels inside `within`: centring 25 in 32 lands on 3.5, which
+    // rounds down, and two such steps leave a bar icon a pixel low.
+    function centredSize(size, within) {
+        return Math.abs(within - size) % 2 === 1 ? size + 1 : size;
+    }
+
     function alpha(c, a) {
         return Qt.rgba(c.r, c.g, c.b, a);
     }

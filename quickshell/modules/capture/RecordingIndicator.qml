@@ -20,7 +20,7 @@ Rectangle {
         anchors.centerIn: parent
         spacing: T.Config.barIconTextSpacing
 
-        Text {
+        Glyph {
             id: dot
             text: mouseArea.containsMouse ? "󰓛" : "󰑊"
             font.pixelSize: T.Config.barIconSize

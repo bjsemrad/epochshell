@@ -58,7 +58,7 @@ Rectangle {
         onTriggered: if (root.hovered && root.popup && !root.popup.open) root.popup.showPanel()
     }
 
-    Text {
+    Glyph {
         visible: root.buttonOnly
         anchors.centerIn: parent
         text: player && player.isPlaying ? "󰏤" : "󰐊"
@@ -74,7 +74,7 @@ Rectangle {
         width: Math.min(implicitWidth, root.width - T.Config.barModuleHorizontalPadding)
         spacing: T.Config.barIconTextSpacing
 
-        Text {
+        Glyph {
             text: player && player.isPlaying ? "󰎈" : "󰏤"
             color: T.Config.surfaceText
             font.pixelSize: T.Config.barIconSize

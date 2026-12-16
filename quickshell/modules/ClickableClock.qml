@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import qs.commonwidgets
 import qs.theme as T
 
 Rectangle {
@@ -33,7 +34,8 @@ Rectangle {
         }
     }
 
-    Text {
+    Glyph {
+        centreInkX: false
         id: clockText
         text: Qt.formatDateTime(sysclk.date, "h:mm AP")
         color: T.Config.surfaceText

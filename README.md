@@ -44,10 +44,10 @@ All set live from the Appearance card. From the top:
 1. **Full** (the default, used in these screenshots). The classic bar with its items spread to
    the edges: the launcher and media on the left, the workspace minimap in the middle, one icon
    per status item on the right. The launcher drops out of the middle of the bar.
-2. **Centered, full span, with the dashboard.** The bar runs edge to edge with everything grouped
-   in the middle, and the status icons fold into one capsule that opens the dashboard.
-3. **Centered, full span.** The same, with one icon per status item. Panels and the launcher drop
-   out of the centre.
+2. **Centered ledge, with the dashboard.** Only the middle is drawn, hanging from the top edge,
+   and the status icons fold into one capsule that opens the dashboard.
+3. **Centered, full span.** The bar runs edge to edge with everything grouped in the middle, and
+   panels and the launcher drop out of the centre.
 4. **Centered ledge.** Only the middle is drawn, hanging from the top edge and widening to hold
    whatever opens out of it.
 5. **Centered pill.** The same group as a small floating pill.

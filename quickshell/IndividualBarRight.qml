@@ -118,7 +118,7 @@ RowLayout {
                     }
 
                     implicitWidth: T.Config.barIconSize + T.Config.barModuleHorizontalPadding
-                    implicitHeight: T.Config.barIconSize + T.Config.barModuleVerticalPadding
+                    implicitHeight: Ui.centredSize(T.Config.barIconSize + T.Config.barModuleVerticalPadding, T.Config.barHeight)
                     color: trayMouse.containsMouse ? T.Config.onBar(T.Config.surfaceContainer) : "transparent"
                     radius: T.Config.popupRadius
                     antialiasing: true
@@ -149,7 +149,7 @@ RowLayout {
                         visible: status === Image.Ready
                     }
 
-                    Text {
+                    Glyph {
                         visible: !trayIconImg.visible
                         text: {
                             const itemId = trayDelegate.trayItem?.id || "";
@@ -226,27 +226,29 @@ RowLayout {
             radius: T.Config.popupRadius
             antialiasing: true
             implicitWidth: chevronInner.implicitWidth + T.Config.barModuleHorizontalPadding
-            implicitHeight: chevronInner.implicitHeight + T.Config.barModuleVerticalPadding
+            implicitHeight: Ui.centredSize(chevronInner.implicitHeight + T.Config.barModuleVerticalPadding, T.Config.barHeight)
             z: 1
 
             Rectangle {
                 id: chevronInner
                 implicitWidth: T.Config.barIconSize
-                implicitHeight: T.Config.barIconSize
+                implicitHeight: Ui.centredSize(T.Config.barIconSize, chevronGlyph.implicitHeight)
                 color: "transparent"
                 anchors.centerIn: parent
+                // Turned as a whole, so the glyph's ink correction turns with it.
+                rotation: drawer.expanded ? 180 : 0
 
-                Text {
+                Behavior on rotation {
+                    NumberAnimation { duration: Ui.drawerSlideMs; easing.type: Easing.OutCubic }
+                }
+
+                Glyph {
+                    id: chevronGlyph
                     text: "\uf053"
                     font.pixelSize: T.Config.barIconSize
                     font.family: T.Config.fontFamily
                     anchors.centerIn: parent
                     color: T.Config.surfaceText
-                    rotation: drawer.expanded ? 180 : 0
-
-                    Behavior on rotation {
-                        NumberAnimation { duration: Ui.drawerSlideMs; easing.type: Easing.OutCubic }
-                    }
                 }
             }
 
@@ -291,7 +293,7 @@ RowLayout {
         Rectangle {
             id: capsule
             implicitWidth: capsuleRow.implicitWidth + T.Config.barModuleHorizontalPadding
-            implicitHeight: T.Config.barIconSize + T.Config.barModuleVerticalPadding
+            implicitHeight: Ui.centredSize(T.Config.barIconSize + T.Config.barModuleVerticalPadding, T.Config.barHeight)
             radius: T.Config.popupRadius
             antialiasing: true
             readonly property bool chipless: T.Config.barIsLedge
@@ -308,7 +310,7 @@ RowLayout {
                 anchors.centerIn: parent
                 spacing: T.Config.barIconTextSpacing + 2
 
-                Text {
+                Glyph {
                     text: S.Network.currentNetworkIcon
                     visible: text.length > 0
                     color: capsule.lit ? T.Config.active : T.Config.inactive
@@ -316,7 +318,7 @@ RowLayout {
                     font.family: T.Config.fontFamily
                     Layout.alignment: Qt.AlignVCenter
                 }
-                Text {
+                Glyph {
                     text: S.BatteryService.batteryIcon()
                     visible: S.BatteryService.hasBattery
                     color: capsule.lit ? T.Config.active : T.Config.inactive
@@ -325,7 +327,8 @@ RowLayout {
                     Layout.alignment: Qt.AlignVCenter
                 }
 
-                Text {
+                Glyph {
+                    centreInkX: false
                     text: Qt.formatDateTime(capsuleClock.date, "h:mm AP")
                     color: capsule.lit ? T.Config.active : T.Config.surfaceText
                     font.pixelSize: T.Config.barClockSize

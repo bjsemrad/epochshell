@@ -13,7 +13,7 @@ Rectangle {
     radius: T.Config.popupRadius
     antialiasing: true
     implicitWidth: inner.implicitWidth + T.Config.barModuleHorizontalPadding
-    implicitHeight: inner.implicitHeight + verticalPadding
+    implicitHeight: Ui.centredSize(inner.implicitHeight + verticalPadding, T.Config.barHeight)
 
     property var popup
     required property string iconText
@@ -69,10 +69,10 @@ Rectangle {
     Rectangle {
         id: inner
         implicitWidth: T.Config.barIconSize + (badge.visible ? badge.implicitWidth + Ui.badgeGap : 0)
-        implicitHeight: T.Config.barIconSize
+        implicitHeight: Ui.centredSize(T.Config.barIconSize, iconText.implicitHeight)
         color: "transparent"
         anchors.centerIn: parent
-        Text {
+        Glyph {
             id: iconText
             text: root.iconText
             font.pixelSize: root.fontPixelSize
