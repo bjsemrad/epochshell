@@ -9,6 +9,9 @@ Text {
 
     // Centre the ink across as well as up and down; off for text laid out by its advance width.
     property bool centreInkX: true
+    // Added after centring, for optical alignment: text that fills its full height reads high
+    // beside icons even when its ink is exactly centred.
+    property real nudgeY: 0
 
     readonly property real _dpr: Screen.devicePixelRatio > 0 ? Screen.devicePixelRatio : 1
     function _snap(value) {
@@ -29,6 +32,6 @@ Text {
 
     transform: Translate {
         x: glyph.inkShiftX
-        y: glyph.inkShiftY
+        y: glyph.inkShiftY + glyph.nudgeY
     }
 }

@@ -248,6 +248,9 @@ Singleton {
     readonly property real columnBarAlpha: 0.20
     readonly property real columnBarHoverAlpha: 0.40
     readonly property int awayDot: 4
+    // The bar clock's digits fill their height and read high beside the icons when centred, so
+    // they sit this much below the centre line.
+    readonly property real clockOpticalDrop: 1
     readonly property int tipTitleMax: 320
     // Scrolling: one step per wheel notch; steps closer together than this build on each other.
     readonly property int wheelNotch: 120

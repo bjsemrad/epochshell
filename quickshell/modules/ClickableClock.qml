@@ -36,6 +36,7 @@ Rectangle {
 
     Glyph {
         centreInkX: false
+        nudgeY: Ui.clockOpticalDrop
         id: clockText
         text: Qt.formatDateTime(sysclk.date, "h:mm AP")
         color: T.Config.surfaceText

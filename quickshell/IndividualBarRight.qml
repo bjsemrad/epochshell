@@ -329,6 +329,7 @@ RowLayout {
 
                 Glyph {
                     centreInkX: false
+                    nudgeY: Ui.clockOpticalDrop
                     text: Qt.formatDateTime(capsuleClock.date, "h:mm AP")
                     color: capsule.lit ? T.Config.active : T.Config.surfaceText
                     font.pixelSize: T.Config.barClockSize
