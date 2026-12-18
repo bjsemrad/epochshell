@@ -364,11 +364,10 @@ Rectangle {
                         const gap = 3;
                         const pad = Ui.cellPad;
                         const minPad = Ui.cellMinPad;
-                        const monitorWidth = S.CompositorService.monitorWidthForWorkspace(workspaceWrapper.wsName);
-                        const proportional = monitorWidth > 0 && cols.some(c => !c.floating && c.width > 0);
+                        // Every cell is the same size whatever the column's real width; only a
+                        // count badge widens one.
                         const least = i => contents[i].width + minPad;
-                        let widths = cols.map((c, i) => (c.floating || !proportional) ? contents[i].width + pad
-                            : Math.max(least(i), Math.min(Ui.cellMaxWidth, Math.round(c.width / monitorWidth * Ui.fullColumnWidth))));
+                        let widths = contents.map(content => content.width + pad);
                         const max = Math.max(ledgeItem.cellIcon + minPad, T.Config.workspaceMinimapMaxWidth);
                         const total = list => list.reduce((a, b) => a + b, 0) + gap * Math.max(0, list.length - 1);
                         if (total(widths) > max) widths = cols.map((c, i) => least(i));

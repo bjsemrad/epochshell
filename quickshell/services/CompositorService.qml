@@ -65,7 +65,7 @@ Singleton {
             if (window.floating === true) continue;
             const x = Number(window.x) || 0;
             if (!byX[x]) {
-                byX[x] = { x: x, windows: [], focused: false, floating: false, width: 0 };
+                byX[x] = { x: x, windows: [], focused: false, floating: false };
                 columns.push(byX[x]);
             }
             byX[x].windows.push(window);
@@ -74,21 +74,12 @@ Singleton {
         for (const column of columns) {
             column.windows.sort((a, b) => (Number(a.y) || 0) - (Number(b.y) || 0));
             column.focused = column.windows.some(window => window.focused === true);
-            column.width = Math.max(0, ...column.windows.map(window => Number(window.width) || 0));
         }
         for (const window of windows) {
             if (window.floating !== true) continue;
-            columns.push({ x: -1, windows: [window], focused: window.focused === true, floating: true, width: Number(window.width) || 0 });
+            columns.push({ x: -1, windows: [window], focused: window.focused === true, floating: true });
         }
         return columns;
-    }
-
-    function monitorWidthForWorkspace(name) {
-        const workspace = root.workspaceByName(name);
-        const monitorName = workspace ? String(workspace.monitor || "") : "";
-        const monitor = root.monitors.find(m => String(m.name) === monitorName)
-            || root.monitors.find(m => m.focused === true) || root.monitors[0];
-        return monitor ? Number(monitor.width) || 0 : 0;
     }
 
     // Chromium web apps report classes like "brave-gmail.com__-Default", so matching is by prefix.

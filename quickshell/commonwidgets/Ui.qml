@@ -232,8 +232,6 @@ Singleton {
     readonly property int pillInsetV: 14
     readonly property int cellPad: 10
     readonly property int cellMinPad: 4
-    readonly property int cellMaxWidth: 56
-    readonly property int fullColumnWidth: 64
     readonly property int mediaTitleMax: 160
     // A full bar has the whole left side to give the title.
     readonly property int mediaTitleMaxFull: 340
