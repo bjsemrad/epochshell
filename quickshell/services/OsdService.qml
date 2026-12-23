@@ -50,6 +50,7 @@ Singleton {
                 if (entry.name === "audio" && panel.page === undefined) return true;
             }
             if (kind === "media" && entry.name === "media") return true;
+            if (kind === "brightness" && entry.name === "display") return true;
         }
         return false;
     }

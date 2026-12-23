@@ -364,8 +364,6 @@ Rectangle {
                         const gap = 3;
                         const pad = Ui.cellPad;
                         const minPad = Ui.cellMinPad;
-                        // Every cell is the same size whatever the column's real width; only a
-                        // count badge widens one.
                         const least = i => contents[i].width + minPad;
                         let widths = contents.map(content => content.width + pad);
                         const max = Math.max(ledgeItem.cellIcon + minPad, T.Config.workspaceMinimapMaxWidth);

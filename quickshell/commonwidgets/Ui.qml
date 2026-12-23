@@ -237,6 +237,8 @@ Singleton {
     readonly property int mediaTitleMaxFull: 340
     readonly property int mediaButtonMaxWidth: 220
     readonly property int mediaButtonMaxWidthFull: 400
+    readonly property int windowTitleMax: 300
+    readonly property int windowTitleMin: 80
     readonly property int stackCountSize: Math.max(8, T.Config.fontSizeSubtext - 2)
     readonly property real windowUnfocusedAlpha: 0.35
     readonly property real workspaceEmptyAlpha: 0.6

@@ -8,6 +8,7 @@ ColumnLayout {
     id: page
 
     property bool showBack: false
+    property int headerInset: 0
     property var panel: null
     signal back()
     signal openTheme()
@@ -23,6 +24,7 @@ ColumnLayout {
     PageHeader {
         showBack: page.showBack
         title: "appearance"
+        endInset: page.headerInset
         onBack: page.back()
     }
 
@@ -68,6 +70,16 @@ ColumnLayout {
                 page.choose("barSpan", v === "full" ? "full" : "pill");
                 if (v !== "full") page.choose("barLedge", v === "ledge");
             }
+        }
+    }
+    KeyRow {
+        visible: !T.Config.barCentered
+        key: "window title"
+        toggles: true
+        onToggled: page.choose("barWindowTitle", !T.Config.barWindowTitle)
+        ToggleSwitch {
+            checked: T.Config.barWindowTitle
+            onToggled: page.choose("barWindowTitle", !T.Config.barWindowTitle)
         }
     }
     KeyRow {

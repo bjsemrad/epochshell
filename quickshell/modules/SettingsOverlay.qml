@@ -42,10 +42,11 @@ PanelWindow {
         item: card
     }
 
-    function open() {
+    function open(page, detail) {
+        root.page = page || "appearance";
+        if (root.page === "display") displayPage.selected = detail || "";
         if (root._visible) return;
         S.PopupManager.closeAll();
-        root.page = "appearance";
         root._visible = true;
         card.forceActiveFocus();
     }
@@ -81,7 +82,7 @@ PanelWindow {
         focus: true
 
         Keys.onEscapePressed: {
-            if (root.page !== "appearance") root.page = "appearance";
+            if (root.page === "theme") root.page = "appearance";
             else root.close();
         }
 
@@ -106,14 +107,46 @@ PanelWindow {
 
                 AppearancePage {
                     visible: root.page === "appearance"
+                    headerInset: Ui.headerHeight
                     panel: root
                     onOpenTheme: root.page = "theme"
                 }
+                DisplayPage {
+                    id: displayPage
+                    visible: root.page === "display"
+                    headerInset: Ui.headerHeight
+                }
                 ThemePage {
                     visible: root.page === "theme"
+                    headerInset: Ui.headerHeight
                     showBack: true
                     onBack: root.page = "appearance"
                 }
+            }
+        }
+
+        Item {
+            anchors.top: parent.top
+            anchors.right: parent.right
+            anchors.topMargin: T.Config.popupPadding
+            anchors.rightMargin: T.Config.popupPadding * 2
+            width: Ui.headerHeight
+            height: Ui.headerHeight
+
+            Glyph {
+                anchors.centerIn: parent
+                text: "󰅖"
+                color: closeMouse.containsMouse ? Ui.value : Ui.detail
+                font.pixelSize: Ui.valueSize
+                font.family: T.Config.fontFamily
+            }
+
+            MouseArea {
+                id: closeMouse
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: root.close()
             }
         }
     }

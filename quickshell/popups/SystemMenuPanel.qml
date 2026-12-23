@@ -11,10 +11,14 @@ HoverPopupWindow {
     id: menu
 
     property string page: "main"
+    property bool watching: false
 
     popupWidth: Ui.panelWidth
 
-    Component.onDestruction: S.PopupManager.unregister(menu)
+    Component.onDestruction: {
+        S.PopupManager.unregister(menu);
+        if (menu.watching) S.Stats.watch(false);
+    }
     Component.onCompleted: S.PopupManager.register(menu, "system")
 
     onVisibleChanged: {
@@ -26,6 +30,10 @@ HoverPopupWindow {
             Qt.callLater(power.focusFirst);
         } else {
             page = "main";
+        }
+        if (visible !== menu.watching) {
+            menu.watching = visible;
+            S.Stats.watch(visible);
         }
     }
 
@@ -101,6 +109,18 @@ HoverPopupWindow {
                 onToggled: S.StayAwake.set(!S.StayAwake.enabled)
             }
             ListRow {
+                visible: S.Stats.connected
+                icon: "󰻠"
+                value: "system"
+                detail: S.Stats.loaded ? [
+                    "cpu " + Math.round(S.Stats.cpu) + "%",
+                    "mem " + Math.round(S.Stats.memoryTotal > 0 ? 100 * S.Stats.memoryUsed / S.Stats.memoryTotal : 0) + "%",
+                    S.Stats.temperature !== null ? Math.round(S.Stats.temperature) + " °C" : ""
+                ].filter(x => x.length > 0).join(" · ") : ""
+                hasPage: true
+                onOpened: menu.goTo("stats")
+            }
+            ListRow {
                 icon: "󰏘"
                 value: "appearance"
                 detail: [T.Config.themeName, S.Wallpaper.current.length > 0 ? S.Wallpaper.displayName(S.Wallpaper.current) : ""]
@@ -123,6 +143,11 @@ HoverPopupWindow {
             panel: menu
             onBack: menu.goTo("main")
             onOpenTheme: menu.goTo("theme")
+        }
+        StatsPage {
+            visible: menu.page === "stats"
+            showBack: true
+            onBack: menu.goTo("main")
         }
         ThemePage {
             visible: menu.page === "theme"

@@ -7,6 +7,7 @@ ColumnLayout {
     id: page
 
     property bool showBack: false
+    property int headerInset: 0
     signal back()
 
     Layout.fillWidth: true
@@ -25,6 +26,7 @@ ColumnLayout {
     PageHeader {
         showBack: page.showBack
         title: "theme"
+        endInset: page.headerInset
         status: T.Config.themeName
         onBack: page.back()
     }

@@ -48,7 +48,7 @@ Singleton {
     property bool themeFromUserDir: true
     onThemeNameChanged: themeFromUserDir = true
     readonly property var colorKeys: ["accent", "accentLightShade", "inactive", "active", "activeSelection", "background", "surface", "surfaceVariant", "surfaceContainer", "surfaceContainerHigh", "surfaceContainerHighest", "surfaceText", "outline", "purple", "green", "orange", "blue", "yellow", "cyan", "red", "bg_blue", "bg_yellow"]
-    readonly property var boolKeys: ["hideInactiveWorkspaces", "workspaceIcons", "blur", "blurPopups", "barLedge", "workspaceShowTitle"]
+    readonly property var boolKeys: ["hideInactiveWorkspaces", "workspaceIcons", "blur", "blurPopups", "barLedge", "workspaceShowTitle", "barWindowTitle"]
     readonly property var realKeys: ["workspaceStripMaxWidthRatio", "barOpacity"]
     // Keys earlier versions wrote to settings.toml; skipped quietly rather than warned about.
     readonly property var retiredKeys: ["panelOpacity", "popupOpacity", "launcherDesign"]
@@ -123,6 +123,8 @@ Singleton {
     property int workspaceIconLimit: 4
 
     property bool workspaceShowTitle: false
+
+    property bool barWindowTitle: true
 
     property string workspaceIconColor: "color"
     readonly property bool workspaceIconsMono: workspaceIconColor === "mono"
@@ -465,6 +467,7 @@ Singleton {
         barSpan = "full";
         workspaceIconLimit = 4;
         workspaceShowTitle = false;
+        barWindowTitle = true;
         workspaceIconColor = "color";
         workspaceMinimapMaxWidth = 160;
         polkitMaxAttempts = 3;

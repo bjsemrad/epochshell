@@ -19,3 +19,7 @@ singleton HomeAssistant 1.0 HomeAssistantService.qml
 singleton Wallpaper 1.0 Wallpaper.qml
 singleton Lock 1.0 LockService.qml
 singleton OsdService 1.0 OsdService.qml
+singleton Brightness 1.0 Brightness.qml
+singleton Display 1.0 Display.qml
+singleton Stats 1.0 Stats.qml
+singleton AiUsage 1.0 AiUsage.qml

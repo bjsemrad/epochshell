@@ -11,7 +11,9 @@ import qs.modules.bluetooth
 import qs.modules.ethernet
 import qs.modules.tailscale
 import qs.modules.localsend
+import qs.modules.ai
 import qs.modules.capture
+import qs.modules.display
 import qs.modules.nix
 import qs.modules.system
 import qs.modules.homeassistant
@@ -32,7 +34,7 @@ RowLayout {
         property bool expanded: false
         property bool menuOpen: false
         property bool hovered: hoverHandler.hovered
-        readonly property bool servicePopupOpen: drawer.shown(homeAssistantPanel) || drawer.shown(capturePanel) || drawer.shown(recordPanel) || (alertItems.item !== null && alertItems.item.panelOpen)
+        readonly property bool servicePopupOpen: drawer.shown(homeAssistantPanel) || drawer.shown(displayPanel) || drawer.shown(aiUsagePanel) || drawer.shown(capturePanel) || drawer.shown(recordPanel) || (alertItems.item !== null && alertItems.item.panelOpen)
         function shown(panel) {
             return panel !== null && panel !== undefined && panel.open && panel.visible;
         }
@@ -186,6 +188,16 @@ RowLayout {
             }
             Colorpicker {
                 Layout.alignment: Qt.AlignVCenter
+            }
+            DisplayTrigger {
+                id: display
+                Layout.alignment: Qt.AlignVCenter
+                popup: displayPanel
+            }
+            AiUsageTrigger {
+                id: aiUsage
+                Layout.alignment: Qt.AlignVCenter
+                popup: aiUsagePanel
             }
             CaptureTrigger {
                 id: capture
@@ -466,6 +478,16 @@ RowLayout {
     RecordPanel {
         id: recordPanel
         trigger: compactLoader.item || recordTool
+    }
+
+    DisplayPanel {
+        id: displayPanel
+        trigger: compactLoader.item || display
+    }
+
+    AiUsagePanel {
+        id: aiUsagePanel
+        trigger: compactLoader.item || aiUsage
     }
 
     HomeAssistantPanel {

@@ -12,6 +12,7 @@ Item {
     property bool switchable: false
     property bool hasSwitch: false
     property bool checked: false
+    property int endInset: 0
     // An optional icon button before the status, e.g. a panel's expand control.
     property string actionIcon: ""
     property string actionHint: ""
@@ -27,7 +28,7 @@ Item {
         id: line
         anchors.fill: parent
         anchors.leftMargin: Ui.spaceM
-        anchors.rightMargin: Ui.spaceM
+        anchors.rightMargin: Ui.spaceM + header.endInset
         spacing: Ui.spaceL
 
         Item {

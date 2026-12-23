@@ -199,10 +199,18 @@ Scope {
                 }
 
                 children: [
-                    ApplicationLauncher {},
+                    ApplicationLauncher {
+                        id: launcherButton
+                    },
                     MediaIndicator {
                         id: mediaIndicator
                         popup: mediaPanel
+                    },
+                    WindowTitle {
+                        screenName: modelData.name
+                        maxWidth: Math.min(Ui.windowTitleMax, centerSide.x - leftSide.x - launcherButton.width
+                            - (mediaIndicator.visible ? mediaIndicator.width + leftSide.spacing : 0)
+                            - leftSide.spacing - T.Config.barModuleSpacing * 2)
                     }
                 ]
             }
